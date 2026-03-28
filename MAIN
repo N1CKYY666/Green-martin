@@ -1,0 +1,68 @@
+import discord
+from discord.ext import commands
+import random
+import os 
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix='*', intents=intents)
+
+climate_facts = [
+    {
+        "fact": "The Earth's average global temperature is about 15°C (59°F).",
+        "url": "https://en.wikipedia.org/wiki/Global_surface_temperature"
+    },
+    {
+        "fact": "Carbon dioxide (CO₂) is one of the main gases responsible for the greenhouse effect.",
+        "url": "https://en.wikipedia.org/wiki/Greenhouse_effect"
+    },
+    {
+        "fact": "Oceans absorb about 90 percent of the excess heat caused by climate change.",
+        "url": "https://en.wikipedia.org/wiki/Global_warming"
+    },
+    {
+        "fact": "The Arctic is warming about twice as fast as the rest of the planet.",
+        "url": "https://en.wikipedia.org/wiki/Arctic_amplification"
+    },
+    {
+        "fact": "Clouds play a key role in climate by reflecting sunlight and trapping heat.",
+        "url": "https://en.wikipedia.org/wiki/Cloud"
+    },
+    {
+        "fact": "Sea levels have risen more than 20 cm (8 inches) since the late 19th century.",
+        "url": "https://en.wikipedia.org/wiki/Sea_level_rise"
+    }
+]
+
+@bot.event
+async def on_ready():
+    print(f'Bot connected as {bot.user}')
+
+@bot.command()
+async def data(ctx):
+    chosen = random.choice(climate_facts)
+    
+    message = f"🌍 **Climate Fact:**\n{chosen['fact']}\n\n🔗 {chosen['url']}"
+    
+    await ctx.send(message)
+
+what_todo = [
+    {"todo": "Cut energy waste: turn off lights, unplug devices, use LED bulbs"},
+    {"todo": "Drive less: walk, bike, carpool, or use public transport"},
+    {"todo": "Eat smarter: reduce red meat and avoid food waste"},
+    {"todo": "Buy less, choose better: durable, repairable products over cheap ones"},
+    {"todo": "Save water: shorter showers and fix leaks quickly"},
+    {"todo": "Support sustainable brands and local businesses"},
+    {"todo": "Recycle correctly (know your local rules)"},
+    {"todo": "Use your voice: vote and support environmental policies"},
+    {"todo": "Offset what you cant reduce"},
+    {"todo": "Avoid single-use plastics: carry a reusable bottle and bags"},
+]
+
+@bot.command()
+async def tip(ctx):
+    picked = random.choice(what_todo) 
+    message = f"👉 **Your useful tip:**\n{picked['todo']}"
+    await ctx.send(message)
+
+bot.run("TOKEN_HERE")
